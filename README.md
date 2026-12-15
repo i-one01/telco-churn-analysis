@@ -1,57 +1,64 @@
-# Telco Customer Churn Analysis (SQL + Dashboard)
+# Анализ оттока клиентов телеком-компании (SQL + Streamlit Дашборд)
 
-Analysis of why customers leave a telecom company, and which customers are at risk.
+Анализ причин ухода клиентов из телекоммуникационной компании и выявление пользователей в зоне риска.
 
-**Dashboard:** <paste your Tableau Public / Looker Studio link here>
+**Интерактивный дашборд:** <добавьте сюда ссылку на Streamlit Cloud после деплоя>
 
-![Dashboard](screenshots/dashboard.png)
+![Дашборд](dashboard.png)
 
-## Business question
-Why do customers leave (churn), and what can the company do to keep them?
+## Бизнес-вопрос
+Почему клиенты уходят (отток / churn) и что компания может сделать, чтобы их удержать?
 
-## Dataset
-[Telco Customer Churn (Kaggle)](https://www.kaggle.com/datasets/blastchar/telco-customer-churn) - 7,043 customers, 21 columns (contract, payment method, internet service, monthly charges, churn).
+## Набор данных (Датасет)
+[Telco Customer Churn (Kaggle)](https://www.kaggle.com/datasets/blastchar/telco-customer-churn): 7 043 клиента, 21 столбец (тип контракта, способ оплаты, интернет-услуги, ежемесячные платежи, статус оттока).
 
-## Tools
-- SQL (SQLite, DB Browser for SQLite)
-- Tableau Public / Looker Studio / Power BI (dashboard)
-- Git and GitHub
+## Инструменты
+- **SQL (SQLite, DB Browser for SQLite):** проверка данных и аналитика
+- **Python (pandas, Plotly, Streamlit):** интерактивный дашборд
+- **Git и GitHub:** контроль версий
 
-## What I did
-1. Imported the CSV into SQLite and checked the data quality (empty `TotalCharges`, duplicates).
-2. Calculated the main KPIs: total customers, churn rate, average monthly charge.
-3. Compared churn by contract, payment method, internet service, tenure and senior citizens with SQL (`GROUP BY`, `CASE`).
-4. Built a one-page dashboard.
+## Что было сделано
+1. Импортировал CSV-файл в SQLite и проверил качество данных: дубликаты клиентов отсутствуют, обнаружено 11 пустых значений в столбце `TotalCharges`.
+2. Рассчитал основные KPI с помощью SQL: 7 043 клиента, уровень оттока (churn rate) **26.5%**, средний ежемесячный платёж.
+3. Сравнил отток в разрезе типов контракта, срока пользования (tenure), способов оплаты и интернет-услуг с использованием `GROUP BY` и `CASE WHEN`.
+4. Экспортировал очищенный датасет (исправлены пустые значения в `TotalCharges`, добавлены группы по сроку пользования).
+5. Построил одностраничный дашборд с карточками KPI, 4 графиками и фильтрами на боковой панели.
 
-All queries are in [`queries.sql`](queries.sql).
+Все SQL-запросы находятся в файле [`queries.sql`](queries.sql).
 
-## Key insights
-> Replace these with YOUR results from the queries.
+## Ключевые инсайты
+1. **Тип контракта:** клиенты с помесячной оплатой (month-to-month) уходят чаще всего (около 43%), по сравнению с ~3% среди клиентов с двухлетними контрактами.
+2. **Срок пользования (Tenure):** первые 12 месяцев — самый рискованный период с уровнем оттока почти 50%.
+3. **Способ оплаты:** пользователи, оплачивающие через электронный чек (electronic check), уходят чаще всего (около 45%), что значительно выше, чем у пользователей автоплатежей (около 15–17%).
+4. **Интернет-услуги:** отток среди клиентов с оптоволоконным интернетом (fiber optic) составляет около 42%, что более чем в два раза превышает показатель для DSL (около 19%).
 
-1. **Contract type:** <Example: month-to-month customers churn much more than 1-2 year contracts.>
-2. **Tenure:** <Example: most customers leave in the first 12 months.>
-3. **Payment method:** <Example: electronic check users churn more than other users.>
-4. **Internet service:** <Example: fiber optic customers have a higher churn rate.>
+## Рекомендации
+1. Предложить скидки или бонусы для перевода клиентов с помесячной оплаты на контракты сроком 1–2 года.
+2. Обеспечить дополнительную поддержку и онбординг для новых клиентов в течение первого года обслуживания.
+3. Стимулировать подключение автоматических платежей с помощью небольшого бонуса.
+4. Проверить качество и ценообразование оптоволоконного интернета, так как его пользователи уходят чаще всего.
 
-## Recommendations
-1. <Example: offer a discount for moving to a longer contract.>
-2. <Example: give special support to new customers in the first year.>
-3. <Example: encourage automatic payments with a small bonus.>
+## Как запустить дашборд
+```bash
+git clone https://github.com/<ваш-никнейм>/telco-churn-analysis.git
+cd telco-churn-analysis
+python3 -m pip install -r requirements.txt
+python3 -m streamlit run app.py
+```
 
-## Project structure
+## Структура проекта
 ```
 telco-churn-analysis/
-├── data/telco.csv
-├── queries.sql
-├── screenshots/dashboard.png
-├── .gitignore
+├── data/
+│   ├── telco.csv          # исходный датасет
+│   └── telco_clear.csv    # очищенные данные для дашборда
+├── screenshots/
+│   └── dashboard.png
+├── app.py                 # Streamlit дашборд
+├── queries.sql            # SQL-аналитика
+├── requirements.txt
 └── README.md
 ```
 
-## How to repeat
-1. Download the dataset from Kaggle and save it to `data/telco.csv`.
-2. Import it into SQLite as the table `customers`.
-3. Run the queries from `queries.sql`.
-
-## Author
-<Your name> - <LinkedIn link>
+## Автор
+<Grifon(i-one01)> 
