@@ -9,10 +9,10 @@ st.set_page_config(page_title="Telco Churn Dashboard", layout="wide")
 RED = "#E4572E"  # color for churn
 
 
-# ---------- 1. LOAD DATA ----------
+#1 load
 @st.cache_data
 def load_data():
-    # supports both file names: telco_clear.csv and telco_clean.csv
+   
     for name in ["data/telco_clear.csv", "data/telco_clean.csv"]:
         if os.path.exists(name):
             df = pd.read_csv(name)
@@ -28,7 +28,7 @@ def load_data():
 
 df = load_data()
 
-# ---------- 2. SIDEBAR FILTERS ----------
+# 2 filters
 st.sidebar.header("Filters")
 
 
@@ -53,7 +53,7 @@ if data.empty:
     st.warning("No data for these filters. Change the filters in the sidebar.")
     st.stop()
 
-# ---------- 3. TITLE AND KPI CARDS ----------
+#3 kpi
 st.title("Telco Customer Churn Dashboard")
 st.caption("Why do customers leave, and who is at risk? Data: Telco Customer Churn (Kaggle).")
 
@@ -69,7 +69,7 @@ k3.metric("Avg monthly charge", f"${avg_monthly:.2f}")
 st.divider()
 
 
-# ---------- 4. CHARTS ----------
+# 4 charts
 def churn_chart(column, title, order=None, horizontal=False):
     """Bar chart: churn rate (%) for each value of a column."""
     grouped = data.groupby(column, as_index=False)["Churned"].mean()
@@ -105,7 +105,7 @@ col3.plotly_chart(churn_chart("PaymentMethod", "Churn rate by payment method", h
 col4.plotly_chart(churn_chart("InternetService", "Churn rate by internet service"),
                   use_container_width=True)
 
-# ---------- 5. INSIGHTS ----------
+#5insights 
 st.divider()
 st.subheader("Key insights")
 st.markdown(
