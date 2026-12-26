@@ -40,7 +40,7 @@
 
 ## Как запустить дашборд
 ```bash
-git clone https://github.com/<ваш-никнейм>/telco-churn-analysis.git
+git clone https://github.com/<i-one01>/telco-churn-analysis.git
 cd telco-churn-analysis
 python3 -m pip install -r requirements.txt
 python3 -m streamlit run app.py
