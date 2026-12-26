@@ -61,4 +61,4 @@ telco-churn-analysis/
 ```
 
 ## Автор
-<Grifon(i-one01)> 
+<i-one01> 
